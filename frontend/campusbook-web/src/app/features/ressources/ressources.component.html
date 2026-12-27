@@ -1,0 +1,133 @@
+﻿<section class="heading">
+  <small>CAMPUSBOOK / RESSOURCES</small>
+  <h1>Catalogue des ressources</h1>
+  <p>Consultez les ressources universitaires et leurs disponibilites.</p>
+</section>
+
+<form class="filters" (ngSubmit)="charger()">
+
+  <input
+    name="recherche"
+    [(ngModel)]="recherche"
+    placeholder="Rechercher une ressource..."
+    aria-label="Recherche"
+  />
+
+  <select name="categorie" [(ngModel)]="categorieId">
+    <option [ngValue]="null">Toutes les categories</option>
+    <option *ngFor="let c of categories" [ngValue]="c.id">
+      {{ c.nom }}
+    </option>
+  </select>
+
+  <input
+    type="number"
+    name="capacite"
+    [(ngModel)]="capaciteMin"
+    min="0"
+    placeholder="Capacite minimale"
+  />
+
+  <button type="submit" [disabled]="loading">Rechercher</button>
+
+  <button type="button" class="secondary"
+    [disabled]="loading" (click)="reset()">
+    Reinitialiser
+  </button>
+
+</form>
+
+<p *ngIf="loading">Chargement...</p>
+<p class="error" *ngIf="error">{{ error }}</p>
+
+<p *ngIf="!loading">{{ ressources.length }} ressource(s)</p>
+
+<div class="resource-grid" *ngIf="!loading">
+
+  <article class="resource-card" *ngFor="let r of ressources">
+
+    <div class="cover">{{ r.codeUnique }}</div>
+
+    <div class="content">
+
+      <small>{{ r.categorie }}</small>
+
+      <h2>{{ r.nom }}</h2>
+
+      <p>{{ r.description || 'Ressource universitaire' }}</p>
+
+      <div class="metadata">
+        <span>Localisation : {{ r.localisation }}</span>
+
+        <span *ngIf="r.capacite !== null">
+          Capacite : {{ r.capacite }} places
+        </span>
+      </div>
+
+      <button
+        (click)="selectionner(r)"
+        [disabled]="!r.estActive">
+        {{ r.estActive ? 'Verifier la disponibilite' : 'Ressource inactive' }}
+      </button>
+
+    </div>
+
+  </article>
+
+</div>
+
+<p *ngIf="!loading && !error && ressources.length === 0">
+  Aucune ressource trouvee.
+</p>
+
+<div class="overlay" *ngIf="selected" (click)="fermer()">
+
+  <section class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    (click)="$event.stopPropagation()">
+
+    <div class="modal-header">
+      <h2 id="modal-title">{{ selected.nom }}</h2>
+      <button class="secondary" (click)="fermer()">Fermer</button>
+    </div>
+
+    <p>Selectionnez un creneau en heure locale.</p>
+
+    <label for="debut">Date et heure de debut</label>
+
+    <input id="debut" type="datetime-local"
+      [(ngModel)]="dateDebut"
+      (ngModelChange)="invalider()" />
+
+    <label for="fin">Date et heure de fin</label>
+
+    <input id="fin" type="datetime-local"
+      [(ngModel)]="dateFin"
+      (ngModelChange)="invalider()" />
+
+    <button class="verify" (click)="verifier()" [disabled]="checking">
+      {{ checking ? 'Verification...' : 'Verifier le creneau' }}
+    </button>
+
+    <p class="error" *ngIf="availabilityError">
+      {{ availabilityError }}
+    </p>
+
+    <div *ngIf="resultat"
+      class="result"
+      [class.available]="resultat.disponible"
+      [class.unavailable]="!resultat.disponible">
+
+      <strong>
+        {{ resultat.disponible ? 'Creneau disponible' : 'Creneau indisponible' }}
+      </strong>
+
+      <p>{{ resultat.message }}</p>
+
+    </div>
+
+  </section>
+
+</div>

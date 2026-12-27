@@ -5,16 +5,15 @@ import { LayoutComponent } from './layout/layout.component';
 import { authGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
-
   {
     path: 'login',
     component: LoginComponent
   },
-
   {
     path: '',
     component: LayoutComponent,
     canActivate: [authGuard],
+    canActivateChild: [authGuard],
     children: [
       {
         path: '',
@@ -27,10 +26,8 @@ export const routes: Routes = [
       }
     ]
   },
-
   {
     path: '**',
     redirectTo: ''
   }
-
 ];
