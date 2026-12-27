@@ -22,6 +22,7 @@ builder.Services.AddDbContext<CampusBookDbContext>(options =>
 );
 
 builder.Services.AddScoped<JwtService>();
+builder.Services.AddScoped<DisponibiliteService>();
 
 var jwtKey = builder.Configuration["Jwt:Key"]
     ?? throw new InvalidOperationException("JWT key missing.");
@@ -188,3 +189,4 @@ if (app.Environment.IsDevelopment()
 }
 
 app.Run();
+
