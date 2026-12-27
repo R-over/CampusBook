@@ -56,4 +56,16 @@ app.MapGet("/health", () => Results.Ok(new
     status = "healthy"
 }));
 
+if (app.Environment.IsDevelopment()
+    && app.Configuration.GetValue<bool>("Demo:SeedEnabled"))
+{
+    using var scope = app.Services.CreateScope();
+
+    var db = scope.ServiceProvider
+        .GetRequiredService<CampusBookDbContext>();
+
+    await DbSeeder.SeedAsync(db, app.Configuration);
+}
+
 app.Run();
+
