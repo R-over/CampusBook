@@ -1,0 +1,113 @@
+﻿.shell {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  min-height: 100vh;
+}
+
+.sidebar {
+  background: #142c48;
+  color: white;
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.institution {
+  font-size: 13px;
+  color: #a5bdce;
+  margin-top: 6px;
+}
+
+nav {
+  margin-top: 48px;
+}
+
+.nav-title {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #a5bdce;
+}
+
+nav a {
+  display: block;
+  color: white;
+  text-decoration: none;
+  padding: 14px 12px;
+  background: #ffffff12;
+  border-radius: 8px;
+  margin-top: 14px;
+  font-size: 14px;
+}
+
+nav a:hover {
+  background: #ffffff25;
+}
+
+.bottom {
+  margin-top: auto;
+  padding-top: 30px;
+}
+
+.bottom button {
+  width: 100%;
+  border: 1px solid #ffffff40;
+  border-radius: 8px;
+  background: transparent;
+  color: white;
+  padding: 12px;
+  cursor: pointer;
+}
+
+.workspace {
+  min-width: 0;
+  background: #f1f5f9;
+}
+
+header {
+  min-height: 76px;
+  padding: 16px 30px;
+  background: white;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.profile {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.profile span {
+  font-size: 11px;
+  color: #087f8c;
+}
+
+main {
+  padding: 30px;
+}
+
+@media (max-width: 800px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    padding: 20px;
+  }
+
+  nav {
+    margin-top: 20px;
+  }
+
+  header, main {
+    padding: 20px;
+  }
+}

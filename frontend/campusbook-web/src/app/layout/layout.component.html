@@ -1,0 +1,45 @@
+﻿<div class="shell">
+
+  <aside class="sidebar">
+
+    <div class="logo">CampusBook</div>
+
+    <div class="institution">ENSA Tanger</div>
+
+    <nav>
+      <span class="nav-title">ESPACE PRINCIPAL</span>
+
+      <a routerLink="/ressources">
+        Catalogue des ressources
+      </a>
+
+    </nav>
+
+    <div class="bottom">
+      <button (click)="logout()">Deconnexion</button>
+    </div>
+
+  </aside>
+
+  <div class="workspace">
+
+    <header>
+      <div>Plateforme universitaire</div>
+
+      <div class="profile">
+        <strong>
+          {{ auth.utilisateur()?.prenom }}
+          {{ auth.utilisateur()?.nom }}
+        </strong>
+
+        <span>{{ auth.utilisateur()?.role }}</span>
+      </div>
+    </header>
+
+    <main>
+      <router-outlet />
+    </main>
+
+  </div>
+
+</div>
