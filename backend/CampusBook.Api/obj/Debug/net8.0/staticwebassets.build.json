@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "1cw4kHRaiHR3rwOcPE3qYAxF66oqh6diAzsP0TIU79M=",
+  "Source": "CampusBook.Api",
+  "BasePath": "_content/CampusBook.Api",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}
