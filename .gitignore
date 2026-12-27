@@ -29,4 +29,3 @@
 
 # Logs
 *.log
-'@ | Add-Content .gitignore
