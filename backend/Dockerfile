@@ -5,10 +5,8 @@ RUN dotnet restore CampusBook.Api/CampusBook.Api.csproj
 COPY CampusBook.Api/ CampusBook.Api/
 RUN dotnet publish CampusBook.Api/CampusBook.Api.csproj -c Release -o /app/publish --no-restore /p:UseAppHost=false
 
-# Builds a standalone executable that applies the EF Core migrations
 FROM build AS bundle
 RUN dotnet tool install dotnet-ef --version 8.0.13 --tool-path /tools
-
 
 RUN Jwt__Key=design-time-only-placeholder-key-000000 \
     /tools/dotnet-ef migrations bundle --project CampusBook.Api --configuration Release --output /app/efbundle
