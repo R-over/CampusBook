@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [dev, front, back, ai, "feature/**"]
+  pull_request:
+    branches: [main, dev]
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 8.0.x
+      - run: dotnet restore backend/CampusBook.sln
+      - run: dotnet build backend/CampusBook.sln -c Release --no-restore
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend/campusbook-web
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/campusbook-web/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - run: npm test -- --watch=false --browsers=ChromeHeadless
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: [backend, frontend]
+    env:
+      # Throwaway values for a stack that only lives during this job
+      MYSQL_PASSWORD: ci-only
+      MYSQL_ROOT_PASSWORD: ci-only
+      JWT_KEY: ci-only-key-with-at-least-32-characters
+      DEMO_PASSWORD: Ci-only-demo-1
+    steps:
+      - uses: actions/checkout@v7
+      - run: cp .env.example .env
+      - name: Build images
+        run: docker compose build
+      - name: Start the stack and check it responds
+        run: |
+          docker compose up -d
+          curl --fail --retry 30 --retry-delay 3 --retry-all-errors http://127.0.0.1:8080/health
+          curl --fail http://127.0.0.1:8080/api/auth/login \
+            -H 'Content-Type: application/json' \
+            -d "{\"email\":\"admin@campusbook.local\",\"motDePasse\":\"$DEMO_PASSWORD\"}" >/dev/null
+      - if: failure()
+        run: docker compose logs
