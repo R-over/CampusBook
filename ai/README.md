@@ -31,4 +31,10 @@ Depuis le dossier `ai` :
 python -m unittest discover -s tests -v
 ```
 
-Ce premier incrément initialise la configuration du module. Le client HTTP, l'agent LangChain et l'interface Streamlit seront ajoutés ensuite.
+## Client API
+
+Le module `src/api_client.py` gère la connexion à CampusBook, les appels au catalogue, la vérification des disponibilités et les erreurs HTTP. Le JWT est conservé uniquement dans l'instance du client, qui doit rester propre à chaque utilisateur.
+
+Le client ne crée pas de réservations tant que cette API n'est pas disponible côté backend. Pour vérifier un créneau, transmettre des dates avec un fuseau horaire.
+
+L'agent LangChain et l'interface Streamlit seront ajoutés ensuite.
